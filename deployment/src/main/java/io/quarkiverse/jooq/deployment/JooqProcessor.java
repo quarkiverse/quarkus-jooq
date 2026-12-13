@@ -31,13 +31,10 @@ import io.quarkus.datasource.common.runtime.DataSourceUtil;
 import io.quarkus.datasource.runtime.DataSourcesBuildTimeConfig;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
-import io.quarkus.deployment.annotations.ExecutionTime;
-import io.quarkus.deployment.annotations.Record;
 import io.quarkus.deployment.builditem.CombinedIndexBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.ReflectiveClassBuildItem;
 import io.quarkus.deployment.pkg.steps.NativeBuild;
-import io.quarkus.deployment.recording.RecorderContext;
 import io.quarkus.gizmo.*;
 import io.quarkus.runtime.util.HashUtil;
 
@@ -58,7 +55,6 @@ public class JooqProcessor {
      *
      * @return jOOQ feature build item
      */
-    @Record(ExecutionTime.STATIC_INIT)
     FeatureBuildItem featureBuildItem() {
         return new FeatureBuildItem(FEATURE);
     }
@@ -77,10 +73,8 @@ public class JooqProcessor {
     }
 
     @SuppressWarnings("unchecked")
-    @Record(ExecutionTime.STATIC_INIT)
     @BuildStep
-    protected void build(RecorderContext recorder, JooqRecorder template,
-            BuildProducer<ReflectiveClassBuildItem> reflectiveClass,
+    protected void build(BuildProducer<ReflectiveClassBuildItem> reflectiveClass,
             BuildProducer<UnremovableBeanBuildItem> unremovableBeans,
             JooqConfig jooqConfig,
             BuildProducer<GeneratedBeanBuildItem> generatedBean,
@@ -101,10 +95,8 @@ public class JooqProcessor {
                 AbstractDslContextProducer.class);
     }
 
-    @Record(ExecutionTime.RUNTIME_INIT)
     @BuildStep
-    void configureDataSource(JooqRecorder template,
-            BuildProducer<JooqInitializedBuildItem> jooqInitialized, JooqConfig jooqConfig) {
+    void configureDataSource(BuildProducer<JooqInitializedBuildItem> jooqInitialized, JooqConfig jooqConfig) {
         if (isUnconfigured(jooqConfig)) {
             return;
         }
