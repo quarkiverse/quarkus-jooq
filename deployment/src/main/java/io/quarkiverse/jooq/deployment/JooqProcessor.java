@@ -58,7 +58,7 @@ public class JooqProcessor {
      *
      * @return jOOQ feature build item
      */
-    @Record(ExecutionTime.STATIC_INIT)
+    @BuildStep
     FeatureBuildItem featureBuildItem() {
         return new FeatureBuildItem(FEATURE);
     }
